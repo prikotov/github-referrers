@@ -1,6 +1,6 @@
 ---
 name: github-referrers
-description: Источники трафика репозиториев из GitHub
+description: Источники трафика репозиториев из GitHub API
 ---
 
 ## Когда использовать
@@ -26,7 +26,7 @@ php .opencode/skills/github-referrers/referrers.php [опции]
 ### Примеры
 
 ```bash
-# Все данные
+# Все данные для default_repo
 php .opencode/skills/github-referrers/referrers.php
 
 # Для конкретного репозитория
@@ -37,13 +37,16 @@ php .opencode/skills/github-referrers/referrers.php -t referrers
 
 # Только пути, топ-10
 php .opencode/skills/github-referrers/referrers.php -t paths -l 10
+
+# Для репозитория по полному пути
+php .opencode/skills/github-referrers/referrers.php --repo username/repo
 ```
 
 ## Результат
 
 `github_reports/YYYY-MM-DD/`:
-- `github_referrers_YYYY-MM-DD_HH-MM-SS.csv` / `.md`
-- `github_paths_YYYY-MM-DD_HH-MM-SS.csv` / `.md`
+- `github_referrers_YYYY-MM-DD_HH-MM-SS.csv` / `.md` — источники трафика
+- `github_paths_YYYY-MM-DD_HH-MM-SS.csv` / `.md` — популярные страницы
 
 ### Поля в отчёте referrers
 
@@ -61,3 +64,7 @@ php .opencode/skills/github-referrers/referrers.php -t paths -l 10
 | `title` | Заголовок (если есть) |
 | `views` | Просмотров |
 | `unique` | Уникальные посетители |
+
+## Ограничения
+
+⚠️ GitHub API возвращает максимум 10 записей для popular referrers/paths. Данные доступны только за последние 14 дней.
